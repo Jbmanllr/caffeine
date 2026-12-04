@@ -1,5 +1,7 @@
 # App Suspension Uses Graceful Quit and Optional Relaunch
 
+> **Status:** Deferred to v1.1 (not shipped in v1). Retained to preserve permanent architectural rejections.
+
 **App Suspension** in Caffeine v1 uses AppKit graceful quit (`NSRunningApplication.terminate()`, never escalating to `forceTerminate()`) with optional relaunch (`NSWorkspace.openApplication(at:configuration:completionHandler:)`, passing `--restore-last-session` for Chromium-family browsers) rather than process freezing, memory eviction, or browser tab discarding. On SIP-enabled macOS, graceful quit is the only general, zero-extra-privilege mechanism that frees 100% of CPU, anonymous RAM, wired Metal/GPU allocations, and `launchd`-spawned WebKit XPC processes immediately without risking permanently frozen apps if Caffeine crashes.
 
 ## Considered Options

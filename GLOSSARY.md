@@ -8,17 +8,9 @@ Ultra-lightweight native Rust macOS menu-bar utility that keeps a MacBook awake 
 macOS putting the Mac hardware to sleep, including clamshell sleep triggered when the laptop lid closes.
 _Avoid_: App sleep, standby
 
-**App Suspension**:
-Quitting **Suspended Apps** while the Mac is **Headless** and optionally reopening them afterwards, so their CPU, memory, and battery use goes to **Watched Processes**. An app that declines to quit keeps running.
-_Avoid_: App freezing, pausing apps, force quit
-
 **Watched Process**:
 A process the user has picked, such as a build tool, whose presence alone counts as a **Wake Claim**.
 _Avoid_: Whitelisted app, active program
-
-**Suspended App**:
-An application the user has chosen for **App Suspension**.
-_Avoid_: Blocked app, sleeping program, killed app
 
 **Privileged Helper**:
 The separately installed, administrator-approved part of Caffeine that alone can prevent **System Sleep**, and that restores normal **System Sleep** on its own if the app quits, crashes, or stops responding, or the Mac reaches an unsafe battery or temperature level.
@@ -52,10 +44,18 @@ _Avoid_: closed-display mode, desktop mode
 A named set of wake, safety, and lid-closed Settings, exactly one of which is active at a time. It holds no runtime state, so switching it never starts or ends a **Wake Claim**.
 _Avoid_: preset, mode, scheme
 
-**Wake Session**:
-One continuous period in which Caffeine keeps the Mac out of **System Sleep**, from the moment a **Wake Claim** first takes effect until Caffeine next turns off. It can span several **Wake Claims** and **Wake Leases**.
-_Avoid_: wake run, uptime, history entry
-
 **Open-Lid Only**:
 Keeping the Mac awake only while the lid is open, because no **Wake Lease** is held; closing the lid still causes **System Sleep**.
 _Avoid_: degraded mode, assertion-only, partial wake
+
+**Safety Trip**:
+A normal protective halt to wakefulness triggered when the Mac reaches a battery or temperature limit, ending any **Wake Lease** until conditions recover. It is expected protection rather than an **Alarm** or a **Lease Fault**.
+_Avoid_: safety alarm, thermal error, battery fault
+
+**Lease Fault**:
+A broken **Wake Lease** condition—such as external tampering, renewal lapse, failed restoration, or blocked acquisition—that stops Caffeine from taking a new **Wake Lease** until the user explicitly intervenes. Unlike a transient **Privileged Helper** restart, it never clears on its own and never comes from a **Safety Trip**.
+_Avoid_: helper disconnect, transient helper outage, safety cutoff
+
+**Alarm**:
+The urgent alert state shown whenever **System Sleep** remains blocked without a healthy Caffeine-owned **Wake Lease**, or whenever a **Lease Fault** is active. It signals unsafe or broken wake ownership requiring user attention, never a normal **Safety Trip**.
+_Avoid_: safety alert, red warning, error icon
