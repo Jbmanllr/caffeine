@@ -6,6 +6,7 @@ How the engineering skills consume this repo's domain documentation (single-cont
 
 - [GLOSSARY.md](../../GLOSSARY.md) at the repo root.
 - [docs/adr/](../adr/): read the ADRs that touch the area you are about to work in.
+- [ADR 0007 (shared paths and cost contracts)](../adr/0007-shared-paths-and-cost-contracts.md) and the **Quality register** in [TESTING.md](../../TESTING.md): read before work that runs on a shared path.
 
 ## Use the glossary's vocabulary
 

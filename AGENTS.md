@@ -17,6 +17,11 @@ Native Rust macOS 27 (Apple Silicon) menu-bar utility, CLI, and Privileged Helpe
 - **Clamshell guard:** Pre-arm Wake Leases while open or Docked; refuse new acquisition when `lid == Closed && AppleClamshellCausesSleep == true` ([ADR 0003](docs/adr/0003-pre-armed-wake-lease-and-clamshell-guard.md)).
 - **Scope:** App Suspension is deferred to v1.1 ([ADR 0005](docs/adr/0005-app-suspension-quits-and-relaunches.md)); detect coding-agent work via hooks and CLI Holds, not process/CPU heuristics ([ADR 0006](docs/adr/0006-explicit-agent-holds-over-process-heuristics.md)).
 
+## Quality and design
+
+- The quality bar lives in the Quality register of [TESTING.md](TESTING.md); the project has no `CONSTRAINTS.md`. Read [ADR 0007](docs/adr/0007-shared-paths-and-cost-contracts.md) and the register before writing code on a shared path. Change a limit only by the register's rules: tighten it in the same pull request, loosen it with the owner.
+- Use [codebase-design](/Users/jb/.agents/skills/codebase-design/SKILL.md) vocabulary (`module`, `interface`, `seam`, `adapter`, `deep`/`shallow`) in code, specs, and reviews.
+
 ## Rust
 
 - When writing, reviewing, or debugging Rust ownership, lifetimes, traits, generics, error propagation, or Edition 2024 semantics, read and follow [rust-stable](/Users/jb/.agents/skills/rust-stable/SKILL.md).
